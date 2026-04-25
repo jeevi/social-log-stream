@@ -1,0 +1,14 @@
+[project]
+name = "streamscial-unified"
+version = "0.1.0"
+description = "Single merged Streamscial project from day1-day60"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.111.0",
+  "uvicorn>=0.30.0",
+  "pydantic>=2.7.0",
+  "prometheus_client>=0.20.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

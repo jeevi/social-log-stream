@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Streamscial Unified Control Center</title>
+    <link rel="stylesheet" href="/assets/dashboard.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar card">
+        <h1>StreamSocial Unified</h1>
+        <p class="muted">Control Center</p>
+        <nav>
+          <a class="active" href="#overview" data-section="overview">Overview</a>
+          <a href="#ingestion" data-section="ingestion">Ingestion & Producers</a>
+          <a href="#streams" data-section="streams">Streams & Processing</a>
+          <a href="#timelines" data-section="timelines">Timelines & Feeds</a>
+          <a href="#moderation" data-section="moderation">Moderation</a>
+          <a href="#state" data-section="state">State & Queries</a>
+          <a href="#observability" data-section="observability">Observability</a>
+        </nav>
+      </aside>
+
+      <main>
+        <header class="topbar card">
+          <div>
+            <h2 id="sectionTitle">Overview</h2>
+            <p class="muted" id="sectionSubtitle">Real-time health and key metrics</p>
+            <p class="muted">Last updated: <span id="lastUpdated">--:--:--</span></p>
+          </div>
+          <div class="chips">
+            <span class="chip good">Prod</span>
+            <span class="chip">Kafka Healthy</span>
+            <span class="chip" id="servicesChip">Services 0/0</span>
+          </div>
+        </header>
+
+        <section class="section-panel" data-panel="overview">
+        <section class="stats-grid">
+          <article class="card stat">
+            <h3>Events Ingested</h3>
+            <p class="value" id="eventsIngested">0</p>
+            <p class="delta good">+12.4%</p>
+          </article>
+          <article class="card stat">
+            <h3>End-to-End Latency (P95)</h3>
+            <p class="value" id="latency">0 ms</p>
+            <p class="delta good">-8.1%</p>
+          </article>
+          <article class="card stat">
+            <h3>Consumer Lag (Total)</h3>
+            <p class="value" id="consumerLag">0</p>
+            <p class="delta warn">+7.0%</p>
+          </article>
+          <article class="card stat">
+            <h3>Failed Events / sec</h3>
+            <p class="value" id="failedEvents">0</p>
+            <p class="delta" id="failedEventsDelta">+0.0%</p>
+          </article>
+        </section>
+
+        <section class="main-grid">
+          <article class="card topology">
+            <h3>System Topology</h3>
+            <div class="pipeline">
+              <div>Producers</div><span></span><div>Kafka Cluster</div><span></span><div>Stream Processing</div><span></span><div>API Services</div>
+            </div>
+            <ul>
+              <li>User Service</li>
+              <li>Content Service</li>
+              <li>Timeline Service</li>
+              <li>Notification Service</li>
+              <li>Moderation Service</li>
+            </ul>
+          </article>
+
+          <article class="card chart">
+            <h3>Events / min</h3>
+            <svg viewBox="0 0 300 100" class="spark">
+              <polyline id="eventsSpark" points="0,70 40,62 80,65 120,50 160,45 200,40 240,48 300,35" />
+            </svg>
+          </article>
+
+          <article class="card chart">
+            <h3>Processing Latency (P95)</h3>
+            <svg viewBox="0 0 300 100" class="spark secondary">
+              <polyline id="latencySpark" points="0,35 40,42 80,44 120,40 160,45 200,46 240,38 300,34" />
+            </svg>
+          </article>
+
+          <article class="card alerts">
+            <h3>Active Alerts</h3>
+            <ul id="activeAlerts">
+              <li><span class="dot good"></span>Loading alerts...</li>
+            </ul>
+          </article>
+
+          <article class="card table">
+            <h3>Validation Gates</h3>
+            <table>
+              <tr><td>Contract Compatibility</td><td id="gateContract" class="good">Passed</td></tr>
+              <tr><td>Replay Safety</td><td id="gateReplay" class="good">Passed</td></tr>
+              <tr><td>Schema Governance</td><td id="gateSchema" class="good">Passed</td></tr>
+              <tr><td>Security Baseline</td><td id="gateSecurity" class="good">Passed</td></tr>
+              <tr><td>Observability Coverage</td><td id="gateObs" class="good">Passed</td></tr>
+            </table>
+          </article>
+        </section>
+        </section>
+
+        <section class="section-panel hidden" data-panel="ingestion">
+          <section class="main-grid single-col">
+            <article class="card">
+              <h3>Ingestion & Producers</h3>
+              <p class="muted">Producer and intake surface is active. Use content APIs to generate load:</p>
+              <p><code>POST /api/v1/content/posts</code></p>
+              <p><code>POST /api/v1/content/posts/{post_id}/like</code></p>
+            </article>
+          </section>
+        </section>
+
+        <section class="section-panel hidden" data-panel="streams">
+          <section class="main-grid single-col">
+            <article class="card">
+              <h3>Streams & Processing</h3>
+              <p class="muted">Pipeline stages currently simulated in unified mode with gateway metrics and service counters.</p>
+            </article>
+          </section>
+        </section>
+
+        <section class="section-panel hidden" data-panel="timelines">
+          <section class="main-grid single-col">
+            <article class="card">
+              <h3>Timelines & Feeds</h3>
+              <p class="muted">Timeline APIs are available:</p>
+              <p><code>GET /api/v1/timeline/trending</code></p>
+              <p><code>GET /api/v1/timeline/profile/{user_id}</code></p>
+              <p><code>GET /api/v1/timeline/backends</code></p>
+            </article>
+          </section>
+        </section>
+
+        <section class="section-panel hidden" data-panel="moderation">
+          <section class="main-grid single-col">
+            <article class="card">
+              <h3>Moderation</h3>
+              <p class="muted">Moderation workflow endpoints:</p>
+              <p><code>POST /api/v1/moderation/submit</code></p>
+              <p><code>GET /api/v1/moderation/status/{message_id}</code></p>
+            </article>
+          </section>
+        </section>
+
+        <section class="section-panel hidden" data-panel="state">
+          <section class="main-grid single-col">
+            <article class="card">
+              <h3>State & Queries</h3>
+              <p class="muted">Backends available from the timeline layer:</p>
+              <p><code>python_windows</code>, <code>materialized_store</code>, <code>ksqldb_sql</code></p>
+            </article>
+          </section>
+        </section>
+
+        <section class="section-panel hidden" data-panel="observability">
+          <section class="main-grid single-col">
+            <article class="card">
+              <h3>Observability</h3>
+              <p class="muted">Prometheus metrics endpoint:</p>
+              <p><code>GET /metrics</code></p>
+              <p class="muted">This dashboard polls <code>/api/v1/dashboard/overview</code> every 3 seconds.</p>
+            </article>
+          </section>
+        </section>
+      </main>
+    </div>
+    <script src="/assets/dashboard.js"></script>
+  </body>
+</html>
