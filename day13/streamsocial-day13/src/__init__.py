@@ -1,1 +1,0 @@
-# StreamSocial Idempotent Producer System

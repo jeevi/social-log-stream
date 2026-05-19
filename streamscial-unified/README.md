@@ -1,6 +1,6 @@
 # Streamscial Unified
 
-This directory is the single-project integration target for `day1` through `day60`.
+This directory is the single-project integration target for the full **60-day** course. In this repository you have `day1` through `day5` at the repo root; lesson folders **`day6` through `day60`** live in the companion repository **streamscial-p** (for example `~/git/streamscial-p`, alongside this checkout).
 
 ## Service Boundaries
 
@@ -31,4 +31,4 @@ Canonical source mapping and day classification live in:
 ## Execution Principle
 
 Each feature is merged into a shared module once, then consumed by service APIs.
-Legacy day folders remain unchanged and act as source references during migration.
+Legacy per-day lesson folders remain unchanged in their respective repos (`day1`–`day5` here; `day6`–`day60` in **streamscial-p**) and act as source references during migration.

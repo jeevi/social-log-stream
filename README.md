@@ -47,6 +47,8 @@ Build StreamSocial, a production-ready social media analytics platform handling 
 **Duration:** 2-3 hours per lesson  
 **Approach:** Theory + Hands-on coding + Production insights
 
+**Repositories:** This repo contains **days 1–5** (`day1` … `day5`) plus `streamscial-unified`. Paid / extended lesson folders **days 6–60** are maintained in **streamscial-p** (`~/git/streamscial-p`).
+
 > Thanks for reading Hands On Kafka! Subscribe for free to receive new posts and support my work.
 
 ### Each lesson includes:
