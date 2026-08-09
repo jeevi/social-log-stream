@@ -1,0 +1,222 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #0f1117;
+  color: #e6e6e6;
+}
+
+.App {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+header {
+  margin-bottom: 24px;
+}
+
+header h1 {
+  margin: 0 0 4px;
+}
+
+header p {
+  margin: 0;
+  color: #9a9a9a;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: #1a1d27;
+  border: 1px solid #2a2e3a;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.stat-card h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: #9a9a9a;
+  font-weight: 500;
+}
+
+.stat-number {
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.cluster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 16px;
+}
+
+.panel {
+  background: #1a1d27;
+  border: 1px solid #2a2e3a;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.panel h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.panel-subtitle {
+  margin: -8px 0 12px;
+  font-size: 12px;
+  color: #9a9a9a;
+}
+
+.broker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+}
+
+.broker-card {
+  border-radius: 6px;
+  padding: 12px;
+  border: 1px solid #2a2e3a;
+  background: #14161d;
+}
+
+.broker-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.broker-name {
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-up {
+  background: #1d9e75;
+}
+
+.status-down {
+  background: #e24b4a;
+}
+
+.broker-address {
+  font-size: 12px;
+  color: #9a9a9a;
+}
+
+.broker-status-label {
+  margin-top: 6px;
+  font-size: 12px;
+  text-transform: capitalize;
+}
+
+.broker-up .broker-status-label {
+  color: #5dcaa5;
+}
+
+.broker-down .broker-status-label {
+  color: #f09595;
+}
+
+.btn {
+  background: #2a2e3a;
+  color: #e6e6e6;
+  border: 1px solid #3a3f4d;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: #5a5f6d;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-danger {
+  background: #712b13;
+  border-color: #993c1d;
+  color: #f0997b;
+}
+
+.btn-primary {
+  background: #185fa5;
+  border-color: #378add;
+  color: #b5d4f4;
+}
+
+.btn-small {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.broker-controls {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.broker-control-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.broker-control-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.fault-message {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #9a9a9a;
+}
+
+.leadership-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.leadership-table th,
+.leadership-table td {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid #2a2e3a;
+}
+
+.leadership-table th {
+  color: #9a9a9a;
+  font-weight: 500;
+}
+
+.leader-badge {
+  background: #185fa5;
+  color: #b5d4f4;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 12px;
+}
