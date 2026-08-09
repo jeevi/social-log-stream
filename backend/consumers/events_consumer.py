@@ -10,7 +10,7 @@ class SocialStreamConsumer:
         "localhost:9092", "localhost:9093", "localhost:9094"
         ], group_id="streamsocial-cluster-consumers"):
         self.kafka_consumer = KafkaConsumer(
-            "streamsocial-events",
+            "streamsocial-events-clustered",
             bootstrap_servers=bootstrap_servers,
             value_deserializer=lambda v: json.loads(v.decode('utf-8')),
             key_deserializer=lambda v: v.decode('utf-8'),

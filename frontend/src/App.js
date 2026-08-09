@@ -1,5 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import './App.css';
+import BrokerStatusGrid from './components/BrokerStatusGrid';
+import ConsumerLoadChart from './components/ConsumerLoadChart';
+import FaultToleranceControls from './components/FaultToleranceControls';
+import PartitionLeadership from './components/PartitionLeadership';
 
 function App() {
   const [events, setEvents] = useState([]);
@@ -58,6 +63,13 @@ function App() {
           <h3>Content Interactions</h3>
           <div className="stat-number">{stats.contentInteractions}</div>
         </div>
+      </div>
+
+      <div className="cluster-grid">
+        <BrokerStatusGrid />
+        <ConsumerLoadChart />
+        <FaultToleranceControls />
+        <PartitionLeadership />
       </div>
     </div>
   );
