@@ -1,7 +1,8 @@
-from pydantic import BaseModel, Field
-from typing import List
 from datetime import datetime
 from enum import Enum
+
+from pydantic import BaseModel, Field
+
 
 class EventType(Enum):
     USER_REGISTRATION = "user_registration"
@@ -25,6 +26,15 @@ class EventType(Enum):
     CONTENT_DOWNLOAD = "content_download"
 
     SYSTEM_NOTIFICATION = "system_notification"
+
+
+# Event types the dashboard counts as "content interactions".
+INTERACTION_EVENT_TYPES = (
+    EventType.CONTENT_LIKE,
+    EventType.CONTENT_COMMENT,
+    EventType.CONTENT_SHARE,
+)
+
 
 class StreamEvent(BaseModel):
     event_type: EventType

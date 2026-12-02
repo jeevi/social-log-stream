@@ -1,28 +1,21 @@
-from models.events import StreamEvent
+"""Producer for the single-broker setup (docker-compose.yml)."""
+from typing import Optional
+
 from kafka import KafkaProducer
-import json
-import uuid
-from datetime import datetime
 
-class SocialStreamProducer:
-    def __init__(self, bootstrap_servers=[
-        "localhost:9092", "localhost:9093", "localhost:9094"
-        ]):
-        self.kafka_producer = KafkaProducer(
-            bootstrap_servers=bootstrap_servers,
-            value_serializer=lambda v: json.dumps(v).encode('utf-8'),
-            key_serializer=lambda v: v.encode('utf-8'))
+from config import Settings
+from producers.base import BaseEventProducer, serialize_key, serialize_value
 
-        self.topic = "streamsocial-events"
+SINGLE_BROKER_TOPIC = "streamsocial-events"
 
-    def produce_event(self, event: StreamEvent):
-        event = StreamEvent(
-            event_type=event.event_type,
-            event_id=event.event_id,
-            timestamp=datetime.now(),
-            user_id=event.user_id,
-            session_id=event.session_id,
-            data=event.data,
-        )
-        self.kafka_producer.send(self.topic, key=event.user_id, value=json.loads(event.json()))
-        return event.event_id
+
+class SocialStreamProducer(BaseEventProducer):
+    def __init__(self, settings: Optional[Settings] = None, kafka_producer=None):
+        settings = settings or Settings()
+        if kafka_producer is None:
+            kafka_producer = KafkaProducer(
+                bootstrap_servers=list(settings.bootstrap_servers),
+                value_serializer=serialize_value,
+                key_serializer=serialize_key,
+            )
+        super().__init__(kafka_producer, SINGLE_BROKER_TOPIC, settings.ack_timeout_seconds)

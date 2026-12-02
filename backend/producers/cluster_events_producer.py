@@ -1,38 +1,67 @@
-import json
-import time
+"""Producer for the multi-broker cluster (docker-compose-cluster.yml)."""
+import logging
+from typing import Callable, Optional
+
 from kafka import KafkaProducer
 from kafka.admin import KafkaAdminClient, NewTopic
-from models.events import StreamEvent
-from datetime import datetime
+from kafka.errors import TopicAlreadyExistsError
 
-class ClusterEventsProducer:
-    def __init__(self, bootstrap_servers=["localhost:9092", "localhost:9093", "localhost:9094"]):
-        self.producer = KafkaProducer(
-            bootstrap_servers=bootstrap_servers,
-            acks='all',
-            retries=10,
-            value_serializer=lambda v: json.dumps(v).encode('utf-8'),
-            key_serializer=lambda v: v.encode('utf-8'),
+from config import Settings
+from producers.base import BaseEventProducer, serialize_key, serialize_value
+
+logger = logging.getLogger(__name__)
+
+
+def ensure_topic(settings: Settings, admin_factory: Callable = KafkaAdminClient) -> bool:
+    """Create the event topic if it is missing. Returns True when it was created.
+
+    The topic is created with the configured replication factor and an explicit
+    ``min.insync.replicas`` so that ``acks=all`` is only acknowledged once enough
+    replicas have the write.
+    """
+    admin = admin_factory(bootstrap_servers=list(settings.bootstrap_servers))
+    try:
+        if settings.topic in admin.list_topics():
+            return False
+        topic = NewTopic(
+            name=settings.topic,
+            num_partitions=settings.partitions,
+            replication_factor=settings.replication_factor,
+            topic_configs={"min.insync.replicas": str(settings.min_insync_replicas)},
         )
-        self.topic = 'streamsocial-events-clustered'
-        self.create_topic_if_not_exists(self.topic)
-
-    def create_topic_if_not_exists(self, topic_name):
-        admin = KafkaAdminClient(bootstrap_servers=['localhost:9092', 'localhost:9093', 'localhost:9094'])
         try:
-            if topic_name not in admin.list_topics():
-                admin.create_topics([NewTopic(name=topic_name, num_partitions=9, replication_factor=3)])
-        finally:
-            admin.close()
+            admin.create_topics([topic])
+        except TopicAlreadyExistsError:
+            # Another process created it between list_topics() and create_topics().
+            return False
+        logger.info("Created topic %s", settings.topic)
+        return True
+    finally:
+        admin.close()
 
-    def produce_event(self, event: StreamEvent):
-        event = StreamEvent(
-            event_type=event.event_type,
-            event_id=event.event_id,
-            timestamp=datetime.now(),
-            user_id=event.user_id,
-            session_id=event.session_id,
-            data=event.data,
-        )
-        self.producer.send(self.topic, key=event.user_id, value=json.loads(event.json()))
-        return event.event_id
+
+def build_kafka_producer(settings: Settings) -> KafkaProducer:
+    return KafkaProducer(
+        bootstrap_servers=list(settings.bootstrap_servers),
+        acks="all",
+        retries=10,
+        # One in-flight request keeps ordering intact when a retry happens.
+        max_in_flight_requests_per_connection=1,
+        value_serializer=serialize_value,
+        key_serializer=serialize_key,
+    )
+
+
+class ClusterEventsProducer(BaseEventProducer):
+    def __init__(
+        self,
+        settings: Optional[Settings] = None,
+        kafka_producer=None,
+        ensure_topic_fn: Optional[Callable[[Settings], bool]] = ensure_topic,
+    ):
+        settings = settings or Settings()
+        if ensure_topic_fn is not None:
+            ensure_topic_fn(settings)
+        if kafka_producer is None:
+            kafka_producer = build_kafka_producer(settings)
+        super().__init__(kafka_producer, settings.topic, settings.ack_timeout_seconds)
