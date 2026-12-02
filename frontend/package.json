@@ -1,7 +1,7 @@
 {
   "name": "frontend",
   "version": "1.0.0",
-  "description": "",
+  "description": "Dashboard for the StreamSocial Kafka fault-tolerance demo",
   "main": "index.js",
   "scripts": {
     "start": "react-scripts start",
@@ -18,6 +18,11 @@
     "react-dom": "^18.3.1",
     "react-scripts": "^5.0.1",
     "recharts": "^2.12.7"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/jest-dom": "^6.4.6",
+    "@testing-library/react": "^16.0.0"
   },
   "browserslist": {
     "production": [

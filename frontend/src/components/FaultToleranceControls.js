@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { API_BASE, CLUSTER_POLL_MS } from '../api';
 
 function FaultToleranceControls() {
   const [brokers, setBrokers] = useState([]);
@@ -8,7 +9,7 @@ function FaultToleranceControls() {
 
   const fetchBrokers = async () => {
     try {
-      const response = await axios.get('http://localhost:8000/cluster/brokers');
+      const response = await axios.get(`${API_BASE}/cluster/brokers`);
       setBrokers(response.data.brokers);
     } catch (error) {
       console.error('Error fetching brokers:', error);
@@ -17,7 +18,7 @@ function FaultToleranceControls() {
 
   useEffect(() => {
     fetchBrokers();
-    const interval = setInterval(fetchBrokers, 3000);
+    const interval = setInterval(fetchBrokers, CLUSTER_POLL_MS);
     return () => clearInterval(interval);
   }, []);
 
@@ -36,13 +37,13 @@ function FaultToleranceControls() {
   };
 
   const simulateFailure = () =>
-    runAction(() => axios.post('http://localhost:8000/cluster/simulate-failure'));
+    runAction(() => axios.post(`${API_BASE}/cluster/simulate-failure`));
 
   const stopBroker = (id) =>
-    runAction(() => axios.post(`http://localhost:8000/cluster/broker/${id}/stop`));
+    runAction(() => axios.post(`${API_BASE}/cluster/broker/${id}/stop`));
 
   const startBroker = (id) =>
-    runAction(() => axios.post(`http://localhost:8000/cluster/broker/${id}/start`));
+    runAction(() => axios.post(`${API_BASE}/cluster/broker/${id}/start`));
 
   return (
     <div className="panel">
